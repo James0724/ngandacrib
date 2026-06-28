@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  /* Brand Colors */
+  --color-main: #d1b439;
+  --color-main-dark: #c0a332;
+  --color-main-bright: #fccf06;
+  --color-highlight: #f3f0e6;
+  --color-primary: #0a0a0a;
+  --color-inverse: #f7f8fa;
+  /* UI Backgrounds */
+  --color-surface: #faf9f6;
+  --color-footer: #151a22;
+  --color-bg-muted: #cbd5e1;
+  --color-bg-dark: #18174f;
+
+  /* Typography */
+  --font-candara: var(--font-candara);
+  --font-montbook: var(--font-montbook);
+  --font-author: var(--font-author);
+
+  /* Cleaned up Radius */
+  --radius-md: 0.625rem;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@layer base {
+  body {
+    /* Set default text to black and background to white */
+    @apply bg-white text-black tracking-wide text-sm font-montbook;
+  }
+
+  /* FIX: Controls how text looks when a user highlights/selects it */
+  ::selection {
+    @apply bg-main text-white; /* Golden background with white text for contrast */
+  }
+
+  /* Optional: Webkit support for older browsers */
+  ::-moz-selection {
+    @apply bg-main text-white;
+  }
+
+  * {
+    @apply border-gray-200 outline-blue-500/50;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ... Your existing utilities remain unchanged ... */
+  .header-item:not(:last-child)::after {
+    content: "";
+    width: 0.5px;
+    height: 20px;
+    background-color: #cad5e2;
+    position: absolute;
+    right: -20px;
+    top: 0;
+  }
+
+  /* ── OurProcess connector diagram ─────────────────────────────── */
+  .content-first-ctn .content-left:after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 72px;
+    background: #e6e6e6;
+    position: absolute;
+    top: 100%;
+    transform: translateY(-100%);
+    transition: background 0.4s ease;
+    @apply left-1/2;
+  }
+
+  .text-image-content .content-first-ctn:after {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border: 2px solid #e6e6e6;
+    position: absolute;
+    border-radius: 50%;
+    top: 100%;
+    transform: translate(-50%, -50%);
+    transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    @apply left-1/2;
+  }
+
+  .text-image-content .content-second-ctn:before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border: 2px solid #e6e6e6;
+    position: absolute;
+    border-radius: 50%;
+    top: 0%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    @apply left-1/2;
+  }
+
+  .content-second-ctn .content-right:before {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 72px;
+    background: #e6e6e6;
+    position: absolute;
+    top: 0;
+    transition: background 0.4s ease;
+    @apply left-1/2;
+  }
+
+  .text-image-content .content-first-ctn:hover::after,
+  .text-image-content .content-second-ctn:hover::before {
+    border-color: var(--color-main);
+    background: var(--color-main);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-main) 13%, transparent);
+  }
+
+  .content-first-ctn .content-left:hover::after,
+  .content-second-ctn .content-right:hover::before {
+    background: var(--color-main);
+  }
+
+  .btn-4::before {
+    --tilt: 1.2rem;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-100% - var(--tilt));
+    height: 100%;
+    width: calc(100% + var(--tilt));
+    background: var(--color-main-bright);
+    clip-path: polygon(0 0, calc(100% - var(--tilt)) 0, 100% 100%, 0 100%);
+    transform: translateX(var(--progress, 0));
+    transition: transform 0.2s ease;
+    z-index: 0;
+  }
+
+  .btn-4:hover::before {
+    --progress: 100%;
+  }
+}
+
+@keyframes backgroundEffect {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 50% 20%;
+  }
+  50% {
+    background-position: 10% 20%;
+  }
+  75% {
+    background-position: 20% 50%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.animated-background {
+  animation: 20s infinite backgroundEffect;
+}
+
+@keyframes cameraPan {
+  0% {
+    transform: scale(1.3) translate(0%, 0%);
+  }
+  25% {
+    /* Moves the image 10% to the left, showing the right side */
+    transform: scale(1.3) translate(-8%, 4%);
+  }
+  50% {
+    /* Moves the image down and center */
+    transform: scale(1.3) translate(0%, -8%);
+  }
+  75% {
+    /* Moves the image 10% to the right, showing the left side */
+    transform: scale(1.3) translate(8%, -4%);
+  }
+  100% {
+    transform: scale(1.3) translate(0%, 0%);
+  }
+}
+
+.animate-camera-pan {
+  /* We use transform-gpu to keep the movement buttery smooth */
+  animation: 20s ease-in-out infinite cameraPan;
+  will-change: transform;
+}
